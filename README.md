@@ -90,3 +90,18 @@ git push -u origin main
 
 ## Suggested next production phase
 Add trusted server-side order validation, customer order tracking, image uploads, inventory reservation, coupons/Spin & Win, payment gateway adapters and courier adapters.
+
+
+## AYAᴎ storefront updates (December 2026)
+- Customer access is visible in the header as **Account**. Registration and login are available from the account dialog.
+- Stock Cleanance Offer banner includes a countdown, claim action, offer tags and the `AYA-CLEAR` code. A signed-in customer can claim once; the 10% discount is applied to their next order and the claim is marked redeemed.
+- Customer guide covers registration, login, ordering and offer claiming.
+- Product quick view includes a draggable 3D-style dummy preview. For true 360-degree frame rotation, add an `images360` array of ordered image URLs to each product in Realtime Database (24 or 36 angle images recommended). If `images360` is absent, the preview uses a perspective tilt effect and clearly identifies itself as a demo.
+- Admin dashboard is available at `/my-adminpanel` (for example `https://aya-green.vercel.app/my-adminpanel`). The Vercel rewrite sends this path to the SPA; Firebase admin UID/email checks still control access.
+- SVG favicon is at `public/favicon.svg`.
+
+### Database rules update
+Publish the included `database.rules.json` to Firebase Realtime Database. The `claims/{uid}` branch only allows the signed-in owner to read/write their own claim record (or an admin to read). Keep the `admins/{uid}: true` allowlist managed manually in Firebase Console.
+
+### Important production note
+The countdown currently runs as a storefront demo timer and resets when the page is reloaded. Before a real campaign, store an admin-configurable `offerEndsAt` timestamp in `settings` and enforce the offer expiry and discount on a trusted backend, not only in browser code. Likewise, calculate product prices and discounts from trusted database/server data before taking real payments.
