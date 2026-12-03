@@ -5,6 +5,7 @@ A responsive React + Vite storefront with Firebase Authentication and Realtime D
 ## Included
 - Editorial luxury storefront, responsive mobile layout and product collection
 - Product quick view, size/colour selection, cart and cash-on-delivery checkout
+- Firebase Email/Password customer registration and sign-in, including full name, password confirmation and account switching
 - Firebase order creation and live admin order feed
 - Admin dashboard: overview, order status updates, product create/edit, announcement bar
 - Firebase Realtime Database security rules
@@ -21,11 +22,13 @@ Fill `.env` with your Firebase Web App configuration. Restart Vite after changin
 ## 2. Firebase setup
 1. Create a Firebase project at https://console.firebase.google.com/
 2. Add a Web App and copy its config into `.env` (all `VITE_` variables).
-3. Enable **Authentication → Sign-in method → Email/Password**.
-4. Create **Realtime Database**. Select the database region and copy its URL into `VITE_FIREBASE_DATABASE_URL`.
-5. In Realtime Database → Rules, paste `database.rules.json` and publish.
-6. In Authentication → Users, create the admin account using the email you will use for `VITE_ADMIN_EMAIL`.
-7. Copy that user's **UID**. In Realtime Database → Data, add:
+3. Enable **Authentication → Sign-in method → Email/Password**. This is required for both customer registration and sign-in.
+4. Customers can select **Account → Create Account**, enter their name, email and password, then create an account. They are signed in automatically after successful registration. The password must contain at least 6 characters; the confirmation field must match.
+5. Add your deployed Vercel domain under **Authentication → Settings → Authorized domains** if it is not already listed.
+6. Create **Realtime Database**. Select the database region and copy its URL into `VITE_FIREBASE_DATABASE_URL`.
+7. In Realtime Database → Rules, paste `database.rules.json` and publish.
+8. In Authentication → Users, create the admin account using the email you will use for `VITE_ADMIN_EMAIL`.
+9. Copy that user's **UID**. In Realtime Database → Data, add:
    ```json
    {
      "admins": {
@@ -34,7 +37,7 @@ Fill `.env` with your Firebase Web App configuration. Restart Vite after changin
    }
    ```
    The `admins` path is intentionally write-locked in the rules. Only a project owner should assign admin UIDs from the Firebase console.
-8. Add `VITE_ADMIN_EMAIL=your-admin-email@example.com` to `.env`. This only controls the admin UI visibility. **The database rules and UID allowlist are the actual authorization boundary.**
+10. Add `VITE_ADMIN_EMAIL=your-admin-email@example.com` to `.env`. This only controls the admin UI visibility. **The database rules and UID allowlist are the actual authorization boundary.**
 
 ### Seed products
 The site uses local demo products until the `products` node contains records. To publish them, add a `products` node in RTDB using this structure:
@@ -93,7 +96,7 @@ Add trusted server-side order validation, customer order tracking, image uploads
 
 
 ## AYAᴎ storefront updates (December 2026)
-- Customer access is visible in the header as **Account**. Registration and login are available from the account dialog.
+- Customer access is visible in the header as **Account**. The account dialog has visible **Sign In** and **Create Account** tabs. Registration collects full name, email, password and password confirmation, then signs the customer in automatically.
 - Stock Cleanance Offer banner includes a countdown, claim action, offer tags and the `AYA-CLEAR` code. A signed-in customer can claim once; the 10% discount is applied to their next order and the claim is marked redeemed.
 - Customer guide covers registration, login, ordering and offer claiming.
 - Product quick view includes a draggable 3D-style dummy preview. For true 360-degree frame rotation, add an `images360` array of ordered image URLs to each product in Realtime Database (24 or 36 angle images recommended). If `images360` is absent, the preview uses a perspective tilt effect and clearly identifies itself as a demo.
