@@ -1,0 +1,6 @@
+export const seedProducts = [
+ {id:'aya-noir',name:'The Noir Blazer',category:'FORMAL',price:6490,oldPrice:7990,tag:'BESTSELLER',description:'A sharp, single-breasted silhouette with a clean architectural line. Made for evenings that matter.',image:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1100&q=85',sizes:['S','M','L','XL'],colors:['Midnight Black','Charcoal']},
+ {id:'aya-stone',name:'The Stone Edit',category:'CASUAL',price:5890,oldPrice:6990,tag:'LIMITED STOCK',description:'Relaxed structure, refined texture. An effortless layer for a considered everyday wardrobe.',image:'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1100&q=85',sizes:['S','M','L','XL'],colors:['Stone','Sand']},
+ {id:'aya-midnight',name:'Midnight Structure',category:'FORMAL',price:7290,oldPrice:8490,tag:'NEW ARRIVAL',description:'A contemporary formal essential with understated detailing and a confident fit.',image:'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=1100&q=85',sizes:['M','L','XL'],colors:['Navy','Black']}
+]
+export const money = n => `৳${Number(n || 0).toLocaleString('en-BD')}`
