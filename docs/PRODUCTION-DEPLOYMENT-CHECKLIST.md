@@ -20,7 +20,8 @@
 ## C. Vercel
 - [ ] Preserve existing Firebase `VITE_*` environment variables.
 - [ ] Add `VITE_COMMERCE_API_URL` with the production Worker base URL.
-- [ ] Keep `VITE_ADMIN_EMAIL` aligned with the administrator account used by the current admin UI.
+- [ ] Add the approved administrator UID as `admins/{uid}: true` in Realtime Database.
+- [ ] Confirm the admin login route has no registration option and rejects non-allowlisted users.
 - [ ] Redeploy Production after changing environment variables.
 - [ ] Do not upload `.env` to GitHub. Keep it local and protected.
 

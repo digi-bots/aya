@@ -27,7 +27,7 @@ Fill `.env` with your Firebase Web App configuration. Restart Vite after changin
 5. Add your deployed Vercel domain under **Authentication → Settings → Authorized domains** if it is not already listed.
 6. Create **Realtime Database**. Select the database region and copy its URL into `VITE_FIREBASE_DATABASE_URL`.
 7. In Realtime Database → Rules, paste `database.rules.json` and publish.
-8. In Authentication → Users, create the admin account using the email you will use for `VITE_ADMIN_EMAIL`.
+8. In Authentication → Users, create the administrator account using your approved administrator email.
 9. Copy that user's **UID**. In Realtime Database → Data, add:
    ```json
    {
@@ -37,7 +37,7 @@ Fill `.env` with your Firebase Web App configuration. Restart Vite after changin
    }
    ```
    The `admins` path is intentionally write-locked in the rules. Only a project owner should assign admin UIDs from the Firebase console.
-10. Add `VITE_ADMIN_EMAIL=your-admin-email@example.com` to `.env`. This only controls the admin UI visibility. **The database rules and UID allowlist are the actual authorization boundary.**
+10. The `/my-adminpanel` route verifies the signed-in UID against this allowlist. Admin registration is intentionally disabled; create administrator accounts only in Firebase Authentication and grant access manually from Firebase Console.
 
 ### Seed products
 The site uses local demo products until the `products` node contains records. To publish them, add a `products` node in RTDB using this structure:
@@ -62,7 +62,7 @@ Admin product editor can add and update products after the first admin account i
 1. Push this project to a GitHub repository.
 2. In Vercel, choose **Add New → Project** and import the repository.
 3. Framework preset: **Vite**. Build command: `npm run build`. Output directory: `dist`.
-4. In Vercel → Project → Settings → Environment Variables, add every variable from `.env.example`, plus `VITE_ADMIN_EMAIL`.
+4. In Vercel → Project → Settings → Environment Variables, add every variable from `.env.example`.
 5. Deploy (or redeploy after adding environment variables).
 6. Add your production domain in Firebase Authentication → Settings → Authorized domains.
 
@@ -88,7 +88,7 @@ git push -u origin main
 ## Troubleshooting
 - Blank Firebase-backed features: verify all environment variables and restart/redeploy.
 - `PERMISSION_DENIED`: check published rules, signed-in admin UID under `admins`, and database URL.
-- Admin section missing: set `VITE_ADMIN_EMAIL` to the exact admin login email and sign in with that account.
+- Admin access denied: confirm the signed-in user UID has `admins/{uid}: true` and the authenticated user can read their own allowlist child under the deployed database rules.
 - Firebase `auth/unauthorized-domain`: add the Vercel domain to Firebase Authorized domains.
 
 ## Suggested next production phase
@@ -198,7 +198,7 @@ The current package adds the following storefront/admin foundations:
 
 ### Required Firebase Rules deployment
 
-Publish the updated root `database.rules.json` in Firebase Realtime Database → Rules. Confirm your administrator UID remains allowlisted at `admins/{uid}: true`. The browser-visible `VITE_ADMIN_EMAIL` controls presentation only; the UID allowlist and database rules enforce data access.
+Publish the updated root `database.rules.json` in Firebase Realtime Database → Rules. Confirm your administrator UID remains allowlisted at `admins/{uid}: true`. The admin route checks the signed-in UID against `admins/{uid}`. Database rules and trusted Worker authorization remain the data security boundary.
 
 ### Required server endpoints before enabling production rewards/notifications
 
@@ -274,3 +274,13 @@ Open `/my-adminpanel`, sign in with the configured admin account, then choose **
 7. Test a COD order and a manual bKash/Nagad/Rocket order using a test account. Confirm stock decrement, final server-calculated total, customer order history, admin order list and audit trail.
 
 Automatic gateway checkout is disabled in this release until the exact payment provider adapter and signed webhook are implemented. Never treat a transaction ID or browser redirect as proof of payment. See `docs/production-readiness.md` and `cloudflare-worker/README.md`.
+
+## v1.5.0 storefront and admin experience
+- `/my-adminpanel` uses a dedicated sign-in screen with no Create Account action. The authenticated Firebase UID must read `admins/{uid}` as `true` before the command centre is rendered.
+- Admin overview shows a real-time order pulse from the protected `orders` node. Verified sales count only `paymentStatus` values `Verified` and `Paid`; gross order value is not presented as settled revenue.
+- New Customer Directory and Inventory tabs derive their data from recorded orders and product records.
+- Admin → Settings manages the slim announcement ticker, noticeboard, hero/story/closing copy, hero image URL, support contact, and social profile URLs.
+- Admin → Features includes toggles for noticeboard, notification centre, social sharing, floating offer, app install option, and trust footer.
+- The notice icon opens the in-site noticeboard and account updates. Browser push notifications are not configured by this release.
+- PWA manifest and service worker support installability. Browser install prompts are platform-dependent; this is not a native app-store package.
+- No fake customer counts, fake completed orders, or fake sales are shown as real business metrics.

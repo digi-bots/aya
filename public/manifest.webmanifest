@@ -1,0 +1,13 @@
+{
+  "name": "AYAᴎ Atelier",
+  "short_name": "AYAᴎ",
+  "description": "Modern tailoring and signature blazer collection.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#11110f",
+  "theme_color": "#11110f",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
