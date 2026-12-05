@@ -1,0 +1,20 @@
+name = "aya-commerce-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+FIREBASE_PROJECT_ID = "aya-store-ef727"
+FIREBASE_DATABASE_URL = "https://YOUR-RTDB-URL"
+FIREBASE_WEB_API_KEY = "YOUR_FIREBASE_WEB_API_KEY"
+ALLOWED_ORIGIN = "https://aya-green.vercel.app"
+STORE_URL = "https://aya-green.vercel.app"
+
+# Add these as Worker Secrets, never in this file:
+# FIREBASE_SERVICE_ACCOUNT_JSON
+# RESEND_API_KEY
+# EMAIL_FROM
+# TELEGRAM_BOT_TOKEN
+# TELEGRAM_ADMIN_CHAT_ID
+
+[triggers]
+crons = ["*/15 * * * *"]

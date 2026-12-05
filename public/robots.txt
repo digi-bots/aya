@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /my-adminpanel
+Sitemap: https://aya-green.vercel.app/sitemap.xml
